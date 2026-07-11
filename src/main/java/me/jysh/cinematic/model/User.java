@@ -1,6 +1,7 @@
 package me.jysh.cinematic.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.validation.constraints.NotBlank;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,12 +18,16 @@ import java.util.Set;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @NotBlank
     @Column(name = "user_id")
     private int id;
 
+
+    @NotBlank
     @Column(name = "user_name")
     private String userName;
 
+    @NotBlank
     @Column(name = "password")
     private String password;
 
